@@ -42,9 +42,19 @@ spec:
         readinessProbe:
           grpc:
             port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           grpc:
             port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 6
         resources:
 {{ toYaml (index .Values.services "currencyservice").resources | indent 10 }}
+        startupProbe:
+          grpc:
+            port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 30
+          periodSeconds: 5
   replicas: {{ (index .Values.services "currencyservice").replicas }}

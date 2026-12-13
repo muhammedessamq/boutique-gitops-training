@@ -42,6 +42,8 @@ spec:
             httpHeaders:
             - name: Cookie
               value: shop_session-id=x-readiness-probe
+          timeoutSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           initialDelaySeconds: 10
           httpGet:
@@ -50,6 +52,8 @@ spec:
             httpHeaders:
             - name: Cookie
               value: shop_session-id=x-liveness-probe
+          timeoutSeconds: 5
+          failureThreshold: 6
         env:
         - name: PORT
           value: '8080'
@@ -73,4 +77,14 @@ spec:
           value: '0'
         resources:
 {{ toYaml (index .Values.services "frontend").resources | indent 10 }}
+        startupProbe:
+          httpGet:
+            path: /_healthz
+            port: 8080
+            httpHeaders:
+            - name: Cookie
+              value: shop_session-id=x-liveness-probe
+          timeoutSeconds: 5
+          failureThreshold: 30
+          periodSeconds: 5
   replicas: {{ (index .Values.services "frontend").replicas }}

@@ -42,9 +42,19 @@ spec:
           initialDelaySeconds: 15
           grpc:
             port: 7070
+          timeoutSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           initialDelaySeconds: 15
           periodSeconds: 10
           grpc:
             port: 7070
+          timeoutSeconds: 5
+          failureThreshold: 6
+        startupProbe:
+          periodSeconds: 5
+          grpc:
+            port: 7070
+          timeoutSeconds: 5
+          failureThreshold: 30
   replicas: {{ (index .Values.services "cartservice").replicas }}

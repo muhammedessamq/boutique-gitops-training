@@ -41,9 +41,19 @@ spec:
         readinessProbe:
           grpc:
             port: 3550
+          timeoutSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           grpc:
             port: 3550
+          timeoutSeconds: 5
+          failureThreshold: 6
         resources:
 {{ toYaml (index .Values.services "productcatalogservice").resources | indent 10 }}
+        startupProbe:
+          grpc:
+            port: 3550
+          timeoutSeconds: 5
+          failureThreshold: 30
+          periodSeconds: 5
   replicas: {{ (index .Values.services "productcatalogservice").replicas }}

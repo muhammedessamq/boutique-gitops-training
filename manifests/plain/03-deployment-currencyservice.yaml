@@ -42,9 +42,13 @@ spec:
         readinessProbe:
           grpc:
             port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 6
         livenessProbe:
           grpc:
             port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 6
         resources:
           requests:
             cpu: 100m
@@ -52,4 +56,10 @@ spec:
           limits:
             cpu: 200m
             memory: 128Mi
+        startupProbe:
+          grpc:
+            port: 7000
+          timeoutSeconds: 5
+          failureThreshold: 30
+          periodSeconds: 5
   replicas: 1
