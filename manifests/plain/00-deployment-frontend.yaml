@@ -92,4 +92,4 @@ spec:
           timeoutSeconds: 5
           failureThreshold: 30
           periodSeconds: 5
-  replicas: 3
+  replicas: 1
