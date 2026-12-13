@@ -2,7 +2,7 @@ services:
   frontend:
     image:
       repository: us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend
-      tag: gitops-demo-does-not-exist
+      tag: v0.10.3
     replicas: 2
     resources:
       requests:
